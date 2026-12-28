@@ -1,0 +1,22 @@
+identity:
+  name: cancel_crawl
+  author: geonodecom
+  label:
+    en_US: Cancel a crawl job
+description:
+  human:
+    en_US: Cancel a crawl job by its job ID.
+  llm: 'Cancel a crawl job by its job ID. Stops scheduling new crawl pages while allowing in-flight page work to drain. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: job_id
+  type: string
+  required: true
+  label:
+    en_US: Job ID
+  human_description:
+    en_US: Job Id
+  llm_description: Job Id
+  form: llm
+extra:
+  python:
+    source: tools/cancel_crawl.py

@@ -1,0 +1,43 @@
+identity:
+  author: geonodecom
+  name: geonode
+  label:
+    en_US: Geonode
+  description:
+    en_US: Extract web pages, crawl and map sites, run batch extractions and search the web with the Geonode Scraper API.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+  - search
+  - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Geonode API key
+    placeholder:
+      en_US: Paste your Geonode API key
+    help:
+      en_US: Find your key in the Geonode dashboard under Scraper API, Get Code.
+    url: https://docs.geonode.com/docs/scraper-api/getting-started/00_before_you_start
+tools:
+- tools/extract.yaml
+- tools/job.yaml
+- tools/jobs.yaml
+- tools/statistics.yaml
+- tools/batch.yaml
+- tools/batch_status.yaml
+- tools/cancel_batch.yaml
+- tools/crawl.yaml
+- tools/crawl_status.yaml
+- tools/cancel_crawl.yaml
+- tools/map.yaml
+- tools/map_jobs.yaml
+- tools/map_job.yaml
+- tools/search.yaml
+- tools/search_jobs.yaml
+- tools/search_job.yaml
+extra:
+  python:
+    source: provider/geonode.py

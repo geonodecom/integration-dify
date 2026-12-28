@@ -1,0 +1,83 @@
+identity:
+  name: map
+  author: geonodecom
+  label:
+    en_US: Map a site's URLs
+description:
+  human:
+    en_US: Discover all URLs under a base URL by combining sitemap parsing with HTML link extraction from the seed page.
+  llm: 'Discover all URLs under a base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading ''www.'' is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set include_subdomains=true to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional ''search'' parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. Set proxy.country when a site only answers visitors of its own country. Runs synchronously and returns the discovered links immediately. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+  human_description:
+    en_US: Base URL to discover links from.
+  llm_description: Base URL to discover links from. By default discovery is scoped to this exact host (treating a leading 'www.' as equivalent) and, when the URL has a path, to URLs under that path. Set include_subdomains=true to widen the scope.
+  form: llm
+- name: search
+  type: string
+  required: false
+  label:
+    en_US: Search
+  human_description:
+    en_US: Case-insensitive substring filter applied to discovered URLs.
+  llm_description: Case-insensitive substring filter applied to discovered URLs. Does not query a search engine; only narrows results found via sitemap/HTML discovery.
+  form: llm
+- name: include_subdomains
+  type: boolean
+  required: false
+  label:
+    en_US: Include subdomains
+  human_description:
+    en_US: When false (default), discovery is scoped to the exact seed host only.
+  llm_description: 'When false (default), discovery is scoped to the exact seed host only. When true, the scope widens to the whole registrable domain: sibling subdomains found in the seed''s sitemap/HTML are kept, and common subdomains (docs, blog, help, support) are actively probed for their own sitemaps. Default: false.'
+  form: llm
+- name: ignore_query_parameters
+  type: boolean
+  required: false
+  label:
+    en_US: Ignore query parameters
+  human_description:
+    en_US: Strip query parameters when normalizing discovered URLs
+  llm_description: 'Strip query parameters when normalizing discovered URLs. Default: true.'
+  form: llm
+- name: proxy
+  type: object
+  required: false
+  label:
+    en_US: Proxy
+  human_description:
+    en_US: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL.'
+  llm_description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional — when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain. Pass a JSON object.'
+  form: llm
+  input_schema:
+    properties:
+      country:
+        anyOf:
+        - pattern: ^[A-Z]{2}$
+          type: string
+        - type: 'null'
+        default: null
+        description: ISO 3166-1 alpha-2 country code for geo-targeting (e.g., 'US', 'GB'). Codes that are not backed by a geo-targeted proxy pool are rejected rather than silently ignored. If null, the server auto-resolves a country from the target URL (domain/path overrides first, then the TLD). If no country can be inferred, the upstream proxy provider picks the exit region.
+        title: Country
+      type:
+        enum:
+        - datacenter
+        - residential
+        - mix
+        title: ProxyType
+        type: string
+        default: residential
+        description: Type of proxy to use (datacenter or residential). Defaults to 'residential' when omitted.
+    title: ProxySettings
+    type: object
+    default:
+      country: null
+      type: residential
+    description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional — when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain.'
+extra:
+  python:
+    source: tools/map.py

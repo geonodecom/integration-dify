@@ -1,0 +1,102 @@
+identity:
+  name: jobs
+  author: geonodecom
+  label:
+    en_US: List extraction jobs
+description:
+  human:
+    en_US: List extraction jobs with optional filters.
+  llm: 'List extraction jobs with optional filters. Filter by full job ID (exact match), status (queued, processing, completed, failed, cancelled), output format, or date range. Results are paginated; use ''page'' and ''page_size'' to navigate large result sets. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: job_id
+  type: string
+  required: false
+  label:
+    en_US: Job ID
+  human_description:
+    en_US: Job Id
+  llm_description: Job Id
+  form: llm
+- name: job_status
+  type: select
+  required: false
+  label:
+    en_US: Job status
+  human_description:
+    en_US: JobStatus
+  llm_description: JobStatus
+  form: llm
+  options:
+  - value: queued
+    label:
+      en_US: queued
+  - value: processing
+    label:
+      en_US: processing
+  - value: completed
+    label:
+      en_US: completed
+  - value: failed
+    label:
+      en_US: failed
+  - value: cancelled
+    label:
+      en_US: cancelled
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+  human_description:
+    en_US: OutputFormat
+  llm_description: OutputFormat
+  form: llm
+  options:
+  - value: markdown
+    label:
+      en_US: markdown
+  - value: html
+    label:
+      en_US: html
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: Start date
+  human_description:
+    en_US: Start Date
+  llm_description: Start Date
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: End date
+  human_description:
+    en_US: End Date
+  llm_description: End Date
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+  human_description:
+    en_US: Page
+  llm_description: 'Page. Default: 1.'
+  form: llm
+  min: 1
+- name: page_size
+  type: number
+  required: false
+  label:
+    en_US: Page size
+  human_description:
+    en_US: Page Size
+  llm_description: 'Page Size. Default: 100.'
+  form: llm
+  min: 1
+  max: 100
+extra:
+  python:
+    source: tools/jobs.py

@@ -1,0 +1,43 @@
+identity:
+  name: batch_status
+  author: geonodecom
+  label:
+    en_US: Get batch status and results
+description:
+  human:
+    en_US: Retrieve the status and paginated results of a batch extraction job by its job ID.
+  llm: 'Retrieve the status and paginated results of a batch extraction job by its job ID. Returns item counts, invalid URLs, and the current page of per-URL extraction results. ''stop_reason'' is ''time_limit'' on a completed batch that its time limit cut short, otherwise null. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: job_id
+  type: string
+  required: true
+  label:
+    en_US: Job ID
+  human_description:
+    en_US: Job Id
+  llm_description: Job Id
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+  human_description:
+    en_US: Page
+  llm_description: 'Page. Default: 1.'
+  form: llm
+  min: 1
+- name: page_size
+  type: number
+  required: false
+  label:
+    en_US: Page size
+  human_description:
+    en_US: Page Size
+  llm_description: 'Page Size. Default: 10.'
+  form: llm
+  min: 1
+  max: 50
+extra:
+  python:
+    source: tools/batch_status.py

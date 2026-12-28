@@ -1,0 +1,160 @@
+identity:
+  name: batch
+  author: geonodecom
+  label:
+    en_US: Start a batch extraction
+description:
+  human:
+    en_US: Start an asynchronous batch extraction job from an explicit list of URLs.
+  llm: 'Start an asynchronous batch extraction job from an explicit list of URLs. Supports HTML and Markdown output formats, optional JavaScript rendering, proxy settings, custom headers, and the grouped wait_config browser wait policy. Omit wait_config or set it to null to keep adaptive browser settling for child extractions; send {} or concrete values to opt every child extraction into explicit mode. A job stops starting new URLs 24 hours after its first reservation: URLs already running finish, the rest are cancelled and not charged, and the job completes with stop_reason `time_limit`. Returns a job ID that can be polled with the ''batch_status'' tool. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: urls
+  type: array
+  required: true
+  label:
+    en_US: URLs
+  human_description:
+    en_US: URLs to extract in one batch.
+  llm_description: 'URLs to extract in one batch. A job stops starting new URLs 24 hours after its first reservation: URLs already running finish, the rest are cancelled and not charged, and the job completes with stop_reason `time_limit`. Pass a JSON array.'
+  form: llm
+  input_schema:
+    description: 'URLs to extract in one batch. A job stops starting new URLs 24 hours after its first reservation: URLs already running finish, the rest are cancelled and not charged, and the job completes with stop_reason `time_limit`.'
+    items:
+      type: string
+    maxItems: 1000
+    minItems: 1
+    title: Urls
+    type: array
+- name: ignore_invalid_urls
+  type: boolean
+  required: false
+  label:
+    en_US: Ignore invalid URLs
+  human_description:
+    en_US: If true, invalid URLs are skipped and returned in invalid_urls instead of failing the request
+  llm_description: 'If true, invalid URLs are skipped and returned in invalid_urls instead of failing the request. Default: true.'
+  form: llm
+- name: formats
+  type: array
+  required: false
+  label:
+    en_US: Formats
+  human_description:
+    en_US: Output formats to return
+  llm_description: 'Output formats to return. Pass a JSON array. Default: ["markdown"].'
+  form: llm
+  input_schema:
+    default:
+    - markdown
+    description: Output formats to return
+    items:
+      enum:
+      - markdown
+      - html
+      title: OutputFormat
+      type: string
+    title: Formats
+    type: array
+- name: render_js
+  type: boolean
+  required: false
+  label:
+    en_US: Render JavaScript
+  human_description:
+    en_US: If true, uses a headless browser to render the page for every batch item
+  llm_description: 'If true, uses a headless browser to render the page for every batch item. Default: false.'
+  form: llm
+- name: proxy
+  type: object
+  required: false
+  label:
+    en_US: Proxy
+  human_description:
+    en_US: Proxy configuration
+  llm_description: Proxy configuration. Pass a JSON object.
+  form: llm
+  input_schema:
+    properties:
+      country:
+        anyOf:
+        - pattern: ^[A-Z]{2}$
+          type: string
+        - type: 'null'
+        default: null
+        description: ISO 3166-1 alpha-2 country code for geo-targeting (e.g., 'US', 'GB'). Codes that are not backed by a geo-targeted proxy pool are rejected rather than silently ignored. If null, the server auto-resolves a country from the target URL (domain/path overrides first, then the TLD). If no country can be inferred, the upstream proxy provider picks the exit region.
+        title: Country
+      type:
+        enum:
+        - datacenter
+        - residential
+        - mix
+        title: ProxyType
+        type: string
+        default: residential
+        description: Type of proxy to use (datacenter or residential). Defaults to 'residential' when omitted.
+    title: ProxySettings
+    type: object
+    description: Proxy configuration
+- name: headers
+  type: object
+  required: false
+  label:
+    en_US: Headers
+  human_description:
+    en_US: Custom HTTP headers to include in extraction requests.
+  llm_description: 'Custom HTTP headers to include in extraction requests. `Host` and `:authority` are dropped: the target host always comes from each item''s URL. Pass a JSON object.'
+  form: llm
+  input_schema:
+    additionalProperties:
+      type: string
+    type: object
+    default: null
+    description: 'Custom HTTP headers to include in extraction requests. `Host` and `:authority` are dropped: the target host always comes from each item''s URL'
+    title: Headers
+- name: wait_config
+  type: object
+  required: false
+  label:
+    en_US: Wait config
+  human_description:
+    en_US: Grouped browser wait policy applied to every batch item.
+  llm_description: Grouped browser wait policy applied to every batch item. Optional — when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous. Pass a JSON object.
+  form: llm
+  input_schema:
+    description: Grouped browser wait policy applied to every batch item. Optional — when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous.
+    properties:
+      wait_until:
+        anyOf:
+        - enum:
+          - commit
+          - domcontentloaded
+          - load
+          - networkidle
+          title: WaitUntil
+          type: string
+        - type: 'null'
+        default: null
+        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit` — response headers received and navigation committed; `domcontentloaded` — HTML parsed and DOM ready (no sub-resources); `load` — page and all sub-resources (images, scripts) fully loaded; `networkidle` — no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
+      wait_for:
+        anyOf:
+        - maxLength: 4096
+          type: string
+        - type: 'null'
+        default: null
+        description: CSS selector or XPath expression to wait for before extracting the DOM. At least one matching element must become attached to the DOM for the wait to succeed. XPath expressions must start with `//` or `xpath=`; anything else is treated as a CSS selector. Applied after wait_until.
+        title: Wait For
+      wait_timeout:
+        anyOf:
+        - maximum: 30000
+          minimum: 0
+          type: integer
+        - type: 'null'
+        default: null
+        description: 'Deliberate pause in milliseconds inserted after wait_for resolves (or immediately after wait_until when wait_for is omitted), before the DOM is captured. Use to allow late-settling JavaScript to finish rendering. Range: 0–30 000 ms.'
+        title: Wait Timeout
+    title: WaitConfig
+    type: object
+    default: null
+extra:
+  python:
+    source: tools/batch.py

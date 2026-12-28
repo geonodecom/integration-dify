@@ -1,0 +1,173 @@
+identity:
+  name: extract
+  author: geonodecom
+  label:
+    en_US: Extract a web page
+description:
+  human:
+    en_US: Extract content from a web page.
+  llm: 'Extract content from a web page. The content of a PDF is not returned here, only its size: the REST API returns the file. Supports HTML and Markdown output formats, optional JavaScript rendering via headless browser, proxy geo-targeting, custom HTTP headers, and explicit browser wait controls via the wait_config object. Can run synchronously (returns content immediately) or asynchronously (returns a job ID that can be polled with the ''job'' tool). Use ''render_js=true'' for pages that require JavaScript to load their content; supplying wait_config also enables browser rendering automatically. Omit wait_config or set it to null to keep the adaptive browser settle path; send {} or concrete values to opt into explicit mode. Without signing in, extraction is synchronous only, without JavaScript rendering or request headers other than Accept-Language, and limited to a small per-client rate and daily volume. Connecting a Geonode account lifts these restrictions; the plan''s own limits
+    apply instead.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+  human_description:
+    en_US: URL to extract content from
+  llm_description: URL to extract content from
+  form: llm
+- name: formats
+  type: array
+  required: false
+  label:
+    en_US: Formats
+  human_description:
+    en_US: Output formats to return
+  llm_description: 'Output formats to return. Pass a JSON array. Default: ["html"].'
+  form: llm
+  input_schema:
+    default:
+    - html
+    description: Output formats to return
+    items:
+      enum:
+      - markdown
+      - html
+      title: OutputFormat
+      type: string
+    title: Formats
+    type: array
+- name: render_js
+  type: boolean
+  required: false
+  label:
+    en_US: Render JavaScript
+  human_description:
+    en_US: If true, uses a headless browser to render the page (slower, more expensive).
+  llm_description: 'If true, uses a headless browser to render the page (slower, more expensive). Default: false.'
+  form: llm
+- name: processing_mode
+  type: select
+  required: false
+  label:
+    en_US: Processing mode
+  human_description:
+    en_US: 'Processing mode: sync (block until done) or async (starts job and return job ID)'
+  llm_description: 'Processing mode: sync (block until done) or async (starts job and return job ID). Default: "sync".'
+  form: llm
+  options:
+  - value: sync
+    label:
+      en_US: sync
+  - value: async
+    label:
+      en_US: async
+- name: timeout
+  type: number
+  required: false
+  label:
+    en_US: Timeout
+  human_description:
+    en_US: Milliseconds this request may take, counted from when we receive it and including any queue wait.
+  llm_description: 'Milliseconds this request may take, counted from when we receive it and including any queue wait. A wait for the per-site rate limit or for a free thread uses the same time: when it does not fit, the request is refused with 429 instead of being held longer. On expiry the escalation chain stops rather than the response merely arriving sooner: no further browser is launched, and the request is not billed. Omit it to keep the system ceiling. Sync requests only: sending it with processing_mode=async is rejected rather than ignored, because an async caller holds a job id and polls at its own pace. Values above the ceiling are clamped to it.'
+  form: llm
+  min: 1000
+- name: proxy
+  type: object
+  required: false
+  label:
+    en_US: Proxy
+  human_description:
+    en_US: Proxy configuration.
+  llm_description: 'Proxy configuration. Optional — when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings). Pass a JSON object.'
+  form: llm
+  input_schema:
+    properties:
+      country:
+        anyOf:
+        - pattern: ^[A-Z]{2}$
+          type: string
+        - type: 'null'
+        default: null
+        description: ISO 3166-1 alpha-2 country code for geo-targeting (e.g., 'US', 'GB'). Codes that are not backed by a geo-targeted proxy pool are rejected rather than silently ignored. If null, the server auto-resolves a country from the target URL (domain/path overrides first, then the TLD). If no country can be inferred, the upstream proxy provider picks the exit region.
+        title: Country
+      type:
+        enum:
+        - datacenter
+        - residential
+        - mix
+        title: ProxyType
+        type: string
+        default: residential
+        description: Type of proxy to use (datacenter or residential). Defaults to 'residential' when omitted.
+    title: ProxySettings
+    type: object
+    default:
+      country: null
+      type: residential
+    description: 'Proxy configuration. Optional — when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings).'
+- name: headers
+  type: object
+  required: false
+  label:
+    en_US: Headers
+  human_description:
+    en_US: Custom HTTP headers to include in extraction request.
+  llm_description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured — it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`. Pass a JSON object.'
+  form: llm
+  input_schema:
+    additionalProperties:
+      type: string
+    type: object
+    default: null
+    description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured — it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`.'
+    title: Headers
+- name: wait_config
+  type: object
+  required: false
+  label:
+    en_US: Wait config
+  human_description:
+    en_US: Grouped browser wait policy.
+  llm_description: 'Grouped browser wait policy. Optional: when omitted or null, browser requests use the adaptive default settle policy whenever a browser runs. Send a non-null object to opt into caller-owned explicit wait mode, which skips the adaptive default settle phase. Null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config auto-enables browser rendering and the effective render_js value is returned in metadata. If render_js=false is sent together with a non-null wait_config, the request is rejected as ambiguous. Pass a JSON object.'
+  form: llm
+  input_schema:
+    description: 'Grouped browser wait policy. Optional: when omitted or null, browser requests use the adaptive default settle policy whenever a browser runs. Send a non-null object to opt into caller-owned explicit wait mode, which skips the adaptive default settle phase. Null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config auto-enables browser rendering and the effective render_js value is returned in metadata. If render_js=false is sent together with a non-null wait_config, the request is rejected as ambiguous.'
+    properties:
+      wait_until:
+        anyOf:
+        - enum:
+          - commit
+          - domcontentloaded
+          - load
+          - networkidle
+          title: WaitUntil
+          type: string
+        - type: 'null'
+        default: null
+        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit` — response headers received and navigation committed; `domcontentloaded` — HTML parsed and DOM ready (no sub-resources); `load` — page and all sub-resources (images, scripts) fully loaded; `networkidle` — no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
+      wait_for:
+        anyOf:
+        - maxLength: 4096
+          type: string
+        - type: 'null'
+        default: null
+        description: CSS selector or XPath expression to wait for before extracting the DOM. At least one matching element must become attached to the DOM for the wait to succeed. XPath expressions must start with `//` or `xpath=`; anything else is treated as a CSS selector. Applied after wait_until.
+        title: Wait For
+      wait_timeout:
+        anyOf:
+        - maximum: 30000
+          minimum: 0
+          type: integer
+        - type: 'null'
+        default: null
+        description: 'Deliberate pause in milliseconds inserted after wait_for resolves (or immediately after wait_until when wait_for is omitted), before the DOM is captured. Use to allow late-settling JavaScript to finish rendering. Range: 0–30 000 ms.'
+        title: Wait Timeout
+    title: WaitConfig
+    type: object
+    default: null
+extra:
+  python:
+    source: tools/extract.py

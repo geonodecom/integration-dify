@@ -1,0 +1,22 @@
+identity:
+  name: job
+  author: geonodecom
+  label:
+    en_US: Get an extraction job
+description:
+  human:
+    en_US: Retrieve the result of an asynchronous extraction job by its job ID.
+  llm: 'Retrieve the result of an asynchronous extraction job by its job ID. Returns the current status (queued, processing, completed, failed, or cancelled) and, once completed, the extracted content and metadata. Use this tool to poll for results after submitting an extraction with processing_mode=''async''. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: job_id
+  type: string
+  required: true
+  label:
+    en_US: Job ID
+  human_description:
+    en_US: Job Id
+  llm_description: Job Id
+  form: llm
+extra:
+  python:
+    source: tools/job.py

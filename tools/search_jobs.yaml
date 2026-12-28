@@ -1,0 +1,77 @@
+identity:
+  name: search_jobs
+  author: geonodecom
+  label:
+    en_US: List search jobs
+description:
+  human:
+    en_US: List search jobs for the authenticated user with optional filters.
+  llm: 'List search jobs for the authenticated user with optional filters. Filter by status (queued, processing, completed, failed, cancelled) or date range. Results are paginated; use ''page'' and ''page_size'' to navigate. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: job_status
+  type: select
+  required: false
+  label:
+    en_US: Job status
+  human_description:
+    en_US: JobStatus
+  llm_description: JobStatus
+  form: llm
+  options:
+  - value: queued
+    label:
+      en_US: queued
+  - value: processing
+    label:
+      en_US: processing
+  - value: completed
+    label:
+      en_US: completed
+  - value: failed
+    label:
+      en_US: failed
+  - value: cancelled
+    label:
+      en_US: cancelled
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: Start date
+  human_description:
+    en_US: Start Date
+  llm_description: Start Date
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: End date
+  human_description:
+    en_US: End Date
+  llm_description: End Date
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+  human_description:
+    en_US: Page
+  llm_description: 'Page. Default: 1.'
+  form: llm
+  min: 1
+- name: page_size
+  type: number
+  required: false
+  label:
+    en_US: Page size
+  human_description:
+    en_US: Page Size
+  llm_description: 'Page Size. Default: 10.'
+  form: llm
+  min: 1
+  max: 100
+extra:
+  python:
+    source: tools/search_jobs.py

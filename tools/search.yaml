@@ -1,0 +1,102 @@
+identity:
+  name: search
+  author: geonodecom
+  label:
+    en_US: Search the web
+description:
+  human:
+    en_US: Run a web search and return ranked results.
+  llm: 'Run a web search and return ranked results. Supports locale targeting (a language code like ''en'', a language-region tag like ''en-US'', or ''all''), pagination via ''page'', safe-search filtering, and restricting results to a recency window via ''time_range''. By default the service rotates across its engines and falls back on failure; set ''engine'' to pin one engine with no fallback. Returns the result list, the engine that served it, query suggestions, and any spelling correction. An empty result list means the engine answered and found nothing; such a search is not charged. Requires a Geonode account: connect it when the client asks.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+  human_description:
+    en_US: Search query
+  llm_description: Search query
+  form: llm
+- name: locale
+  type: string
+  required: false
+  label:
+    en_US: Locale
+  human_description:
+    en_US: 'Locale tag: a language code (''en''), a language-region tag (''en-US''), or ''all''.'
+  llm_description: 'Locale tag: a language code (''en''), a language-region tag (''en-US''), or ''all''. Omit for no preference; duckduckgo is then searched in en-US.'
+  form: llm
+- name: engine
+  type: select
+  required: false
+  label:
+    en_US: Engine
+  human_description:
+    en_US: Pin the search to one engine, with no fallback to any other.
+  llm_description: 'Pin the search to one engine, with no fallback to any other. Omit to let the service rotate across its engines and fall back on failure, which is what most callers want. Pinning trades reliability for control: a single engine having a bad moment becomes your error instead of being routed around.'
+  form: llm
+  options:
+  - value: duckduckgo
+    label:
+      en_US: duckduckgo
+  - value: yahoo
+    label:
+      en_US: yahoo
+  - value: naver
+    label:
+      en_US: naver
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+  human_description:
+    en_US: Result page to fetch.
+  llm_description: 'Result page to fetch. Without `engine`, 1 to 9. With `engine` set, the pinned engine''s own limit applies instead: duckduckgo 5, naver 9, yahoo 9. Default: 1.'
+  form: llm
+  min: 1
+  max: 9
+- name: safe
+  type: select
+  required: false
+  label:
+    en_US: Safe
+  human_description:
+    en_US: Safe-search filtering level.
+  llm_description: 'Safe-search filtering level. Accepted values: "off", "moderate", or "strict". Default: "off".'
+  form: llm
+  options:
+  - value: 'off'
+    label:
+      en_US: 'off'
+  - value: moderate
+    label:
+      en_US: moderate
+  - value: strict
+    label:
+      en_US: strict
+- name: time_range
+  type: select
+  required: false
+  label:
+    en_US: Time range
+  human_description:
+    en_US: Restrict results to a recency window.
+  llm_description: 'Restrict results to a recency window. Accepted values: "day", "week", "month", or "year". Some engines honour fewer: yahoo day/month/week. Pinned to one of them, any other value is rejected; without `engine`, that engine is skipped.'
+  form: llm
+  options:
+  - value: day
+    label:
+      en_US: day
+  - value: week
+    label:
+      en_US: week
+  - value: month
+    label:
+      en_US: month
+  - value: year
+    label:
+      en_US: year
+extra:
+  python:
+    source: tools/search.py
