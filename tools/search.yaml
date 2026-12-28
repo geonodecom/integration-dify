@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Run a web search and return ranked results.
-  llm: 'Run a web search and return ranked results. Supports locale targeting (a language code like ''en'', a language-region tag like ''en-US'', or ''all''), pagination via ''page'', safe-search filtering, and restricting results to a recency window via ''time_range''. By default the service rotates across its engines and falls back on failure; set ''engine'' to pin one engine with no fallback. Returns the result list, the engine that served it, query suggestions, and any spelling correction. An empty result list means the engine answered and found nothing; such a search is not charged. Requires a Geonode account: connect it when the client asks.'
+  llm: Run a web search and return ranked results. Supports locale targeting (a language code like 'en', a language-region tag like 'en-US', or 'all'), pagination via 'page', safe-search filtering, and restricting results to a recency window via 'time_range'. By default the service rotates across its engines and falls back on failure; set 'engine' to pin one engine with no fallback. Returns the result list, the engine that served it, query suggestions, and any spelling correction. An empty result list means the engine answered and found nothing; such a search is not charged.
 parameters:
 - name: query
   type: string

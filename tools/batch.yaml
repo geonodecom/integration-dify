@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Start an asynchronous batch extraction job from an explicit list of URLs.
-  llm: 'Start an asynchronous batch extraction job from an explicit list of URLs. Supports HTML and Markdown output formats, optional JavaScript rendering, proxy settings, custom headers, and the grouped wait_config browser wait policy. Omit wait_config or set it to null to keep adaptive browser settling for child extractions; send {} or concrete values to opt every child extraction into explicit mode. A job stops starting new URLs 24 hours after its first reservation: URLs already running finish, the rest are cancelled and not charged, and the job completes with stop_reason `time_limit`. Returns a job ID that can be polled with the ''batch_status'' tool. Requires a Geonode account: connect it when the client asks.'
+  llm: 'Start an asynchronous batch extraction job from an explicit list of URLs. Supports HTML and Markdown output formats, optional JavaScript rendering, proxy settings, custom headers, and the grouped wait_config browser wait policy. Omit wait_config or set it to null to keep adaptive browser settling for child extractions; send {} or concrete values to opt every child extraction into explicit mode. A job stops starting new URLs 24 hours after its first reservation: URLs already running finish, the rest are cancelled and not charged, and the job completes with stop_reason `time_limit`. Returns a job ID that can be polled with the ''batch_status'' tool.'
 parameters:
 - name: urls
   type: array
@@ -118,10 +118,10 @@ parameters:
     en_US: Wait config
   human_description:
     en_US: Grouped browser wait policy applied to every batch item.
-  llm_description: Grouped browser wait policy applied to every batch item. Optional — when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous. Pass a JSON object.
+  llm_description: 'Grouped browser wait policy applied to every batch item. Optional: when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous. Pass a JSON object.'
   form: llm
   input_schema:
-    description: Grouped browser wait policy applied to every batch item. Optional — when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous.
+    description: 'Grouped browser wait policy applied to every batch item. Optional: when omitted or explicitly `null`, each child extraction uses the adaptive default settle policy whenever a browser runs. Send an object to opt every child extraction into caller-owned explicit wait mode, which skips the adaptive default settle phase. Only non-null wait_config values count as provided; null fields inside wait_config behave the same as absence. If render_js is not set explicitly, any non-null wait_config value auto-enables browser rendering for the workflow and the effective render_js value is returned in batch_config. If you explicitly send render_js=false together with non-null wait_config values, the request is rejected as ambiguous.'
     properties:
       wait_until:
         anyOf:
@@ -134,7 +134,7 @@ parameters:
           type: string
         - type: 'null'
         default: null
-        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit` — response headers received and navigation committed; `domcontentloaded` — HTML parsed and DOM ready (no sub-resources); `load` — page and all sub-resources (images, scripts) fully loaded; `networkidle` — no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
+        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit`: response headers received and navigation committed; `domcontentloaded`: HTML parsed and DOM ready (no sub-resources); `load`: page and all sub-resources (images, scripts) fully loaded; `networkidle`: no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
       wait_for:
         anyOf:
         - maxLength: 4096

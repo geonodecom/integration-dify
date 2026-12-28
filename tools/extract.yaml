@@ -6,8 +6,7 @@ identity:
 description:
   human:
     en_US: Extract content from a web page.
-  llm: 'Extract content from a web page. The content of a PDF is not returned here, only its size: the REST API returns the file. Supports HTML and Markdown output formats, optional JavaScript rendering via headless browser, proxy geo-targeting, custom HTTP headers, and explicit browser wait controls via the wait_config object. Can run synchronously (returns content immediately) or asynchronously (returns a job ID that can be polled with the ''job'' tool). Use ''render_js=true'' for pages that require JavaScript to load their content; supplying wait_config also enables browser rendering automatically. Omit wait_config or set it to null to keep the adaptive browser settle path; send {} or concrete values to opt into explicit mode. Without signing in, extraction is synchronous only, without JavaScript rendering or request headers other than Accept-Language, and limited to a small per-client rate and daily volume. Connecting a Geonode account lifts these restrictions; the plan''s own limits
-    apply instead.'
+  llm: 'Extract content from a web page. The content of a PDF is not returned here, only its size: the REST API returns the file. Supports HTML and Markdown output formats, optional JavaScript rendering via headless browser, proxy geo-targeting, custom HTTP headers, and explicit browser wait controls via the wait_config object. Can run synchronously (returns content immediately) or asynchronously (returns a job ID that can be polled with the ''job'' tool). Use ''render_js=true'' for pages that require JavaScript to load their content; supplying wait_config also enables browser rendering automatically. Omit wait_config or set it to null to keep the adaptive browser settle path; send {} or concrete values to opt into explicit mode.'
 parameters:
 - name: url
   type: string
@@ -81,7 +80,7 @@ parameters:
     en_US: Proxy
   human_description:
     en_US: Proxy configuration.
-  llm_description: 'Proxy configuration. Optional — when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings). Pass a JSON object.'
+  llm_description: 'Proxy configuration. Optional: when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings). Pass a JSON object.'
   form: llm
   input_schema:
     properties:
@@ -107,7 +106,7 @@ parameters:
     default:
       country: null
       type: residential
-    description: 'Proxy configuration. Optional — when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings).'
+    description: 'Proxy configuration. Optional: when omitted or explicitly `null`, defaults are applied: residential type, country auto-resolved from the target URL (domain/path overrides first, then the TLD; if nothing matches, the upstream proxy provider picks the exit region). Send an object to override either field; individual fields inside the object may also be null (see ProxySettings).'
 - name: headers
   type: object
   required: false
@@ -115,14 +114,14 @@ parameters:
     en_US: Headers
   human_description:
     en_US: Custom HTTP headers to include in extraction request.
-  llm_description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured — it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`. Pass a JSON object.'
+  llm_description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured: it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`. Pass a JSON object.'
   form: llm
   input_schema:
     additionalProperties:
       type: string
     type: object
     default: null
-    description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured — it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`.'
+    description: 'Custom HTTP headers to include in extraction request. `Accept-Language` is the one exception on browser-rendered requests: it is not forwarded verbatim, because it would override the header the browser derives from its locale and leave the wire value contradicting `navigator.language`. The language you ask for is still honoured: it selects the browser locale, paired with the proxy country''s region, so `en-US` through a German proxy renders the page as `en-DE`. `Host` and `:authority` are dropped: the target host always comes from `url`.'
     title: Headers
 - name: wait_config
   type: object
@@ -147,7 +146,7 @@ parameters:
           type: string
         - type: 'null'
         default: null
-        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit` — response headers received and navigation committed; `domcontentloaded` — HTML parsed and DOM ready (no sub-resources); `load` — page and all sub-resources (images, scripts) fully loaded; `networkidle` — no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
+        description: 'Playwright page lifecycle event to wait for during navigation, before the selector wait or explicit delay. Accepted values: `commit`: response headers received and navigation committed; `domcontentloaded`: HTML parsed and DOM ready (no sub-resources); `load`: page and all sub-resources (images, scripts) fully loaded; `networkidle`: no network activity for 500 ms. When omitted, defaults to `domcontentloaded`.'
       wait_for:
         anyOf:
         - maxLength: 4096

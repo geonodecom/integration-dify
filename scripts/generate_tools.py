@@ -54,6 +54,23 @@ def non_null(schema: dict) -> dict:
     return schema
 
 
+# Sentences written for MCP clients that connect without a key; a Dify user always saves one first.
+KEYLESS_SENTENCES = re.compile(r"\s*(Requires a Geonode account|Without signing in|Connecting a Geonode account)[^.]*\.")
+
+
+def clean(text: str) -> str:
+    """Drop keyless-client sentences and use colons instead of em dashes (our public copy has none)."""
+    return KEYLESS_SENTENCES.sub("", text).replace(" \u2014 ", ": ").replace("\u2014", ":").strip()
+
+
+def clean_descriptions(node):
+    if isinstance(node, dict):
+        return {k: clean(v) if k == "description" and isinstance(v, str) else clean_descriptions(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [clean_descriptions(v) for v in node]
+    return node
+
+
 def i18n(text: str) -> dict:
     return {"en_US": text}
 
@@ -113,6 +130,7 @@ def parameter(name: str, schema: dict, required: bool) -> tuple[dict, str | None
 
 
 def build(tool: dict) -> tuple[dict, dict]:
+    tool = clean_descriptions(tool)
     schema = tool["inputSchema"]
     defs = schema.get("$defs", {})
     props = schema.get("properties", {})

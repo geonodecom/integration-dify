@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Retrieve the full details and results for a search job by its job ID.
-  llm: 'Retrieve the full details and results for a search job by its job ID. Returns the current status and, once completed, the search results, suggestions, and any spelling correction applied. Requires a Geonode account: connect it when the client asks.'
+  llm: Retrieve the full details and results for a search job by its job ID. Returns the current status and, once completed, the search results, suggestions, and any spelling correction applied.
 parameters:
 - name: job_id
   type: string

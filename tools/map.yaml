@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Discover all URLs under a base URL by combining sitemap parsing with HTML link extraction from the seed page.
-  llm: 'Discover all URLs under a base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading ''www.'' is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set include_subdomains=true to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional ''search'' parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. Set proxy.country when a site only answers visitors of its own country. Runs synchronously and returns the discovered links immediately. Requires a Geonode account: connect it when the client asks.'
+  llm: 'Discover all URLs under a base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading ''www.'' is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set include_subdomains=true to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional ''search'' parameter filters the discovered URLs by case-insensitive substring match: it does NOT query a search engine. Set proxy.country when a site only answers visitors of its own country. Runs synchronously and returns the discovered links immediately.'
 parameters:
 - name: url
   type: string
@@ -51,7 +51,7 @@ parameters:
     en_US: Proxy
   human_description:
     en_US: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL.'
-  llm_description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional — when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain. Pass a JSON object.'
+  llm_description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional: when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain. Pass a JSON object.'
   form: llm
   input_schema:
     properties:
@@ -77,7 +77,7 @@ parameters:
     default:
       country: null
       type: residential
-    description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional — when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain.'
+    description: 'Proxy configuration for every fetch of the map: robots.txt, the sitemaps and the base URL. Optional: when omitted or explicitly `null`: residential type, country auto-resolved from the base URL (domain/path overrides first, then the TLD; if nothing matches, or the site does not answer from that country, the upstream proxy provider picks the exit region). Set `country` for a site that only answers visitors of its own country and whose domain does not name it, for example a UK site on a .com domain.'
 extra:
   python:
     source: tools/map.py

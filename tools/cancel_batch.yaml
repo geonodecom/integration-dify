@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Cancel a batch job by its job ID.
-  llm: 'Cancel a batch job by its job ID. Stops scheduling new batch items while allowing in-flight child extractions to drain. Requires a Geonode account: connect it when the client asks.'
+  llm: Cancel a batch job by its job ID. Stops scheduling new batch items while allowing in-flight child extractions to drain.
 parameters:
 - name: job_id
   type: string

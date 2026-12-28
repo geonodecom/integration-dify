@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Retrieve the full details and discovered links for a map job by its job ID.
-  llm: 'Retrieve the full details and discovered links for a map job by its job ID. Returns the current status and, once completed, the discovered links and their source. Requires a Geonode account: connect it when the client asks.'
+  llm: Retrieve the full details and discovered links for a map job by its job ID. Returns the current status and, once completed, the discovered links and their source.
 parameters:
 - name: job_id
   type: string

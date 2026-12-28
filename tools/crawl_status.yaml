@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Retrieve the status and results of a crawl job by its job ID.
-  llm: 'Retrieve the status and results of a crawl job by its job ID. Returns the current status (queued, processing, completed, failed, or cancelled), page counts, and once completed, the crawled page results with extracted content. ''stop_reason'' is ''time_limit'' on a completed crawl that its time limit cut short, otherwise null. Results are paginated; use ''page'' and ''page_size'' to navigate. Requires a Geonode account: connect it when the client asks.'
+  llm: Retrieve the status and results of a crawl job by its job ID. Returns the current status (queued, processing, completed, failed, or cancelled), page counts, and once completed, the crawled page results with extracted content. 'stop_reason' is 'time_limit' on a completed crawl that its time limit cut short, otherwise null. Results are paginated; use 'page' and 'page_size' to navigate.
 parameters:
 - name: job_id
   type: string

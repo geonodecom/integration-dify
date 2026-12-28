@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: List search jobs for the authenticated user with optional filters.
-  llm: 'List search jobs for the authenticated user with optional filters. Filter by status (queued, processing, completed, failed, cancelled) or date range. Results are paginated; use ''page'' and ''page_size'' to navigate. Requires a Geonode account: connect it when the client asks.'
+  llm: List search jobs for the authenticated user with optional filters. Filter by status (queued, processing, completed, failed, cancelled) or date range. Results are paginated; use 'page' and 'page_size' to navigate.
 parameters:
 - name: job_status
   type: select

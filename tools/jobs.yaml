@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: List extraction jobs with optional filters.
-  llm: 'List extraction jobs with optional filters. Filter by full job ID (exact match), status (queued, processing, completed, failed, cancelled), output format, or date range. Results are paginated; use ''page'' and ''page_size'' to navigate large result sets. Requires a Geonode account: connect it when the client asks.'
+  llm: List extraction jobs with optional filters. Filter by full job ID (exact match), status (queued, processing, completed, failed, cancelled), output format, or date range. Results are paginated; use 'page' and 'page_size' to navigate large result sets.
 parameters:
 - name: job_id
   type: string
