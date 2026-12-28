@@ -5,11 +5,12 @@ name: geonode
 label:
   en_US: Geonode
 description:
-  en_US: Extract web pages, crawl and map sites, run batch extractions and search the web with the Geonode Scraper API.
+  en_US: Extract web pages as Markdown or HTML, crawl and map sites, run batch extractions and search the web from Dify agents and workflows.
 icon: icon.svg
 icon_dark: icon-dark.svg
 tags:
   - search
+  - utilities
 resource:
   memory: 268435456
   permission: {}

@@ -1,6 +1,8 @@
 # Geonode for Dify
 
-Extract web pages, discover a site's URLs, crawl sites, run batch extractions and search the web from Dify agents and workflows. The plugin calls the hosted Geonode MCP server at `https://mcp.geonode.com/mcp` with your Geonode API key.
+Extract web pages as Markdown or HTML, discover a site's URLs, crawl sites, run batch extractions and search the web from Dify agents and workflows. The plugin calls the hosted Geonode MCP server at `https://mcp.geonode.com/mcp` with your Geonode API key.
+
+[Try Geonode for free](https://geonode.com) · [Setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/16_dify)
 
 ## Setup
 
@@ -40,10 +42,11 @@ When Geonode refuses a call, the tool fails with Geonode's message, for example 
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md).
+See the [privacy statement](https://github.com/geonodecom/integration-dify/blob/main/PRIVACY.md) and the [Geonode privacy policy](https://geonode.com/privacy-policy).
 
 ## Links
 
+- Website: [geonode.com](https://geonode.com)
 - Documentation: [docs.geonode.com](https://docs.geonode.com/docs/scraper-api/guides/mcp/16_dify)
 - Source code: [github.com/geonodecom/integration-dify](https://github.com/geonodecom/integration-dify)
 - Support: [geonode.com/contact](https://geonode.com/contact)

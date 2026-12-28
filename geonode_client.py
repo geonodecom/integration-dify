@@ -2,7 +2,8 @@
 
 import itertools
 import json
-import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from typing import Any
 
 import httpx
@@ -69,24 +70,27 @@ def call_tool(api_key: str, name: str, arguments: dict[str, Any]) -> Any:
 
 
 def _post(payload: dict[str, Any], headers: dict[str, str]) -> tuple[int, str, str]:
-    """POST once and read the whole body before the deadline; return status, content type and body."""
-    deadline = time.monotonic() + DEADLINE_SECONDS
-    timeout = httpx.Timeout(DEADLINE_SECONDS, connect=15.0)
+    """POST once; return status, content type and body, or fail once DEADLINE_SECONDS have passed in total."""
+    client = httpx.Client(timeout=httpx.Timeout(DEADLINE_SECONDS, connect=15.0))
+
+    def send() -> tuple[int, str, str]:
+        response = client.post(MCP_URL, json=payload, headers=headers)
+        return response.status_code, response.headers.get("content-type", ""), response.text
+
+    pool = ThreadPoolExecutor(max_workers=1)
     try:
-        with httpx.Client(timeout=timeout) as client, client.stream("POST", MCP_URL, json=payload, headers=headers) as response:
-            chunks = []
-            for chunk in response.iter_text():
-                chunks.append(chunk)
-                if time.monotonic() > deadline:
-                    raise httpx.ReadTimeout("deadline")
-            return response.status_code, response.headers.get("content-type", ""), "".join(chunks)
-    except httpx.TimeoutException:
+        return pool.submit(send).result(timeout=DEADLINE_SECONDS)
+    except (FutureTimeout, httpx.TimeoutException):
         raise GeonodeError(
             "Geonode did not answer in time. For slow pages, start the job with "
             "processing_mode 'async' and read the result with the matching status tool."
         ) from None
     except httpx.HTTPError as exc:
         raise GeonodeError(f"Could not reach Geonode: {type(exc).__name__}") from None
+    finally:
+        # Closing the client aborts a request still running after the deadline.
+        client.close()
+        pool.shutdown(wait=False)
 
 
 def _parse_body(content_type: str, body: str) -> dict[str, Any]:

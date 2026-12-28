@@ -69,8 +69,8 @@ parameters:
   label:
     en_US: Timeout
   human_description:
-    en_US: Milliseconds this request may take, counted from when we receive it and including any queue wait.
-  llm_description: 'Milliseconds this request may take, counted from when we receive it and including any queue wait. A wait for the per-site rate limit or for a free thread uses the same time: when it does not fit, the request is refused with 429 instead of being held longer. On expiry the escalation chain stops rather than the response merely arriving sooner: no further browser is launched, and the request is not billed. Omit it to keep the system ceiling. Sync requests only: sending it with processing_mode=async is rejected rather than ignored, because an async caller holds a job id and polls at its own pace. Values above the ceiling are clamped to it.'
+    en_US: Milliseconds this request may take, counted from when Geonode receives it and including any queue wait.
+  llm_description: 'Milliseconds this request may take, counted from when Geonode receives it and including any queue wait. A wait for the per-site rate limit or for a free thread uses the same time: when it does not fit, the request is refused with 429 instead of being held longer. On expiry the escalation chain stops rather than the response merely arriving sooner: no further browser is launched, and the request is not billed. Omit it to keep the system ceiling. Sync requests only: sending it with processing_mode=async is rejected rather than ignored, because an async caller holds a job id and polls at its own pace. Values above the ceiling are clamped to it.'
   form: llm
   min: 1000
 - name: proxy

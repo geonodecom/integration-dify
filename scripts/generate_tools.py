@@ -60,7 +60,8 @@ KEYLESS_SENTENCES = re.compile(r"\s*(Requires a Geonode account|Without signing 
 
 def clean(text: str) -> str:
     """Drop keyless-client sentences and use colons instead of em dashes (our public copy has none)."""
-    return KEYLESS_SENTENCES.sub("", text).replace(" \u2014 ", ": ").replace("\u2014", ":").strip()
+    text = KEYLESS_SENTENCES.sub("", text).replace(" \u2014 ", ": ").replace("\u2014", ":")
+    return text.replace("when we receive it", "when Geonode receives it").strip()
 
 
 def clean_descriptions(node):
@@ -89,10 +90,22 @@ def humanize(name: str) -> str:
     return text[0].upper() + text[1:]
 
 
+# Help text for parameters the server describes only with a schema title such as "Job Id".
+FALLBACK_DESCRIPTIONS = {
+    "job_id": "The job ID returned when the job started.",
+    "job_status": "Only jobs with this status.",
+    "output": "Only jobs with this output format.",
+    "start_date": "Earliest date to include.",
+    "end_date": "Latest date to include.",
+    "page": "Result page number.",
+    "page_size": "Results per page.",
+}
+
+
 def parameter(name: str, schema: dict, required: bool) -> tuple[dict, str | None]:
     """Return the Dify parameter and the conversion kind the runtime needs."""
     schema = non_null(schema)
-    description = schema.get("description") or schema.get("title") or humanize(name)
+    description = schema.get("description") or FALLBACK_DESCRIPTIONS.get(name) or schema.get("title") or humanize(name)
     param = {
         "name": name,
         "type": "string",

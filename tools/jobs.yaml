@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: Job ID
   human_description:
-    en_US: Job Id
-  llm_description: Job Id
+    en_US: The job ID returned when the job started.
+  llm_description: The job ID returned when the job started.
   form: llm
 - name: job_status
   type: select
@@ -23,8 +23,8 @@ parameters:
   label:
     en_US: Job status
   human_description:
-    en_US: JobStatus
-  llm_description: JobStatus
+    en_US: Only jobs with this status.
+  llm_description: Only jobs with this status.
   form: llm
   options:
   - value: queued
@@ -48,8 +48,8 @@ parameters:
   label:
     en_US: Output
   human_description:
-    en_US: OutputFormat
-  llm_description: OutputFormat
+    en_US: Only jobs with this output format.
+  llm_description: Only jobs with this output format.
   form: llm
   options:
   - value: markdown
@@ -64,8 +64,8 @@ parameters:
   label:
     en_US: Start date
   human_description:
-    en_US: Start Date
-  llm_description: Start Date
+    en_US: Earliest date to include.
+  llm_description: Earliest date to include.
   form: llm
 - name: end_date
   type: string
@@ -73,8 +73,8 @@ parameters:
   label:
     en_US: End date
   human_description:
-    en_US: End Date
-  llm_description: End Date
+    en_US: Latest date to include.
+  llm_description: Latest date to include.
   form: llm
 - name: page
   type: number
@@ -82,8 +82,8 @@ parameters:
   label:
     en_US: Page
   human_description:
-    en_US: Page
-  llm_description: 'Page. Default: 1.'
+    en_US: Result page number.
+  llm_description: 'Result page number. Default: 1.'
   form: llm
   min: 1
 - name: page_size
@@ -92,8 +92,8 @@ parameters:
   label:
     en_US: Page size
   human_description:
-    en_US: Page Size
-  llm_description: 'Page Size. Default: 100.'
+    en_US: Results per page.
+  llm_description: 'Results per page. Default: 100.'
   form: llm
   min: 1
   max: 100

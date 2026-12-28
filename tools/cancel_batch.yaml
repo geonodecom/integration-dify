@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: Job ID
   human_description:
-    en_US: Job Id
-  llm_description: Job Id
+    en_US: The job ID returned when the job started.
+  llm_description: The job ID returned when the job started.
   form: llm
 extra:
   python:

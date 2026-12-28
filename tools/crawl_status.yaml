@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: Job ID
   human_description:
-    en_US: Job Id
-  llm_description: Job Id
+    en_US: The job ID returned when the job started.
+  llm_description: The job ID returned when the job started.
   form: llm
 - name: page
   type: number
@@ -23,8 +23,8 @@ parameters:
   label:
     en_US: Page
   human_description:
-    en_US: Page
-  llm_description: 'Page. Default: 1.'
+    en_US: Result page number.
+  llm_description: 'Result page number. Default: 1.'
   form: llm
   min: 1
 - name: page_size
@@ -33,8 +33,8 @@ parameters:
   label:
     en_US: Page size
   human_description:
-    en_US: Page Size
-  llm_description: 'Page Size. Default: 10.'
+    en_US: Results per page.
+  llm_description: 'Results per page. Default: 10.'
   form: llm
   min: 1
   max: 50

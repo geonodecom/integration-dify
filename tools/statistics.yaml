@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: Start date
   human_description:
-    en_US: Start Date
-  llm_description: Start Date
+    en_US: Earliest date to include.
+  llm_description: Earliest date to include.
   form: llm
 - name: end_date
   type: string
@@ -23,8 +23,8 @@ parameters:
   label:
     en_US: End date
   human_description:
-    en_US: End Date
-  llm_description: End Date
+    en_US: Latest date to include.
+  llm_description: Latest date to include.
   form: llm
 extra:
   python:

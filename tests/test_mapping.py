@@ -103,15 +103,22 @@ def test_key_whitespace_is_trimmed(monkeypatch):
 def test_timeout_is_not_retried(monkeypatch):
     calls = []
 
-    class FakeClient:
-        def __init__(self, **kwargs): pass
-        def __enter__(self): return self
-        def __exit__(self, *a): return False
-        def stream(self, *a, **k):
-            calls.append(1)
-            raise httpx.ReadTimeout("slow")
+    def slow_post(self, *a, **k):
+        calls.append(1)
+        raise httpx.ReadTimeout("slow")
 
-    monkeypatch.setattr(geonode_client.httpx, "Client", FakeClient)
+    monkeypatch.setattr(geonode_client.httpx.Client, "post", slow_post)
     with pytest.raises(GeonodeError, match="did not answer in time"):
         call_tool("key", "extract", {})
     assert len(calls) == 1
+
+
+def test_total_deadline_is_enforced(monkeypatch):
+    import time
+
+    monkeypatch.setattr(geonode_client, "DEADLINE_SECONDS", 0.5)
+    monkeypatch.setattr(geonode_client.httpx.Client, "post", lambda self, *a, **k: time.sleep(3))
+    start = time.monotonic()
+    with pytest.raises(GeonodeError, match="did not answer in time"):
+        call_tool("key", "extract", {})
+    assert time.monotonic() - start < 2
