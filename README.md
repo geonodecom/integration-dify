@@ -20,7 +20,7 @@ Extract web pages, discover a site's URLs, crawl sites, run batch extractions an
 | `map`, `map_jobs`, `map_job` | Discover a site's URLs from its sitemap and links |
 | `search`, `search_jobs`, `search_job` | Run a web search and read past searches |
 
-Parameters match the Geonode API. Object parameters such as `proxy`, `headers` and `wait_config` take JSON, for example `{"country": "US"}`. Long jobs (crawl, batch, map, or extract with `processing_mode` `async`) return a job ID: read the result with the matching status tool.
+Parameters match the Geonode API. Object parameters such as `proxy`, `headers` and `wait_config` take JSON, for example `{"country": "US"}`. Crawl, batch and extract with `processing_mode` `async` return a job ID: read the result with the matching status tool. `map` and `search` return their results directly.
 
 ## Use
 
@@ -29,11 +29,12 @@ Parameters match the Geonode API. Object parameters such as `proxy`, `headers` a
 
 ## Errors
 
-When Geonode refuses a call, the tool fails with Geonode's message, for example `UNAUTHORIZED: Invalid API key` or `VALIDATION_ERROR: extract_request.url: Value error, URL must contain a valid hostname.` In a workflow the node fails, so the node's error handling applies; an agent receives the message and can correct its call. The plugin never retries a call on its own, so a request is billed at most once. Calls count against your Geonode plan and its limits, including how many requests can run at once.
+When Geonode refuses a call, the tool fails with Geonode's message, for example `UNAUTHORIZED: Invalid API key` or `VALIDATION_ERROR: extract_request.url: Value error, URL must contain a valid hostname.` In a workflow the node fails, so the node's error handling applies; an agent receives the message and can correct its call. The plugin itself never retries a call. A synchronous `extract` without a `timeout` is sent with a 100-second limit; a request that hits it is not billed. Calls count against your Geonode plan and its limits, including how many requests can run at once.
 
 ## Security
 
-- The plugin sends requests only to `https://mcp.geonode.com/mcp` over HTTPS, with a 110-second timeout.
+- The plugin sends requests only to `https://mcp.geonode.com/mcp` over HTTPS and gives up after 115 seconds. Your Dify host needs outbound HTTPS to that address.
+- Geonode's servers fetch the pages, not your Dify host, so the plugin gives no access to your host's network.
 - Geonode fetches the URLs the agent or workflow passes in, including any public web page. Limit which URLs reach the tool in your app if that matters for your use case.
 - The API key is stored by Dify as a secret credential and sent only in the `X-Api-Key` header. It is never put in a URL, a tool output or an error message.
 
