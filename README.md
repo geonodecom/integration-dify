@@ -29,7 +29,7 @@ Parameters match the Geonode API. Object parameters such as `proxy`, `headers` a
 
 ## Errors
 
-Errors come back as text the model or the next node can read, for example `UNAUTHORIZED: Invalid API key` or `VALIDATION_ERROR: extract_request.url: Value error, URL must contain a valid hostname.` The plugin never retries a call on its own, so a request is billed at most once. Calls count against your Geonode plan and its limits, including how many requests can run at once.
+When Geonode refuses a call, the tool fails with Geonode's message, for example `UNAUTHORIZED: Invalid API key` or `VALIDATION_ERROR: extract_request.url: Value error, URL must contain a valid hostname.` In a workflow the node fails, so the node's error handling applies; an agent receives the message and can correct its call. The plugin never retries a call on its own, so a request is billed at most once. Calls count against your Geonode plan and its limits, including how many requests can run at once.
 
 ## Security
 

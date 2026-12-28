@@ -20,14 +20,9 @@ class GeonodeMcpTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         api_key = self.runtime.credentials.get("api_key", "")
         if not api_key:
-            yield self.create_text_message("Add your Geonode API key in the plugin settings.")
-            return
-        try:
-            arguments = self._arguments(tool_parameters)
-            result = call_tool(api_key, self.mcp_name, arguments)
-        except GeonodeError as exc:
-            yield self.create_text_message(f"Error: {exc}")
-            return
+            raise GeonodeError("Add your Geonode API key in the Geonode plugin settings.")
+        # A GeonodeError propagates: Dify fails the node (so workflow error handling applies) and agents get the message.
+        result = call_tool(api_key, self.mcp_name, self._arguments(tool_parameters))
         if isinstance(result, dict):
             yield self.create_json_message(result)
         yield self.create_text_message(result if isinstance(result, str) else json.dumps(result, ensure_ascii=False))
