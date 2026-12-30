@@ -1,6 +1,6 @@
 # Geonode for Dify
 
-Extract web pages as Markdown or HTML, discover a site's URLs, crawl sites, run batch extractions and search the web from Dify agents and workflows. The plugin calls the hosted Geonode MCP server at `https://mcp.geonode.com/mcp` with your Geonode API key.
+Web scraping and crawling for Dify agents and workflows. Extract pages as Markdown or HTML, discover a site's URLs, crawl sites, run batch extractions and search the web. The plugin calls the hosted Geonode MCP server at `https://mcp.geonode.com/mcp` with your Geonode API key.
 
 [Try Geonode for free](https://geonode.com) · [Setup guide](https://docs.geonode.com/docs/scraper-api/guides/mcp/16_dify)
 
@@ -12,21 +12,19 @@ Extract web pages as Markdown or HTML, discover a site's URLs, crawl sites, run 
 
 ## Tools
 
-| Tool | What it does |
-| --- | --- |
-| `extract` | Fetch one page as Markdown or HTML, optionally rendered in a browser, sync or async |
-| `job`, `jobs` | Read an async extraction result; list extraction jobs |
-| `statistics` | Extraction counts, success rate and usage for a date range |
-| `batch`, `batch_status`, `cancel_batch` | Extract a list of URLs as one job, read results, cancel |
-| `crawl`, `crawl_status`, `cancel_crawl` | Crawl a site from a seed URL by depth and page limit, read results, cancel |
-| `map`, `map_jobs`, `map_job` | Discover a site's URLs from its sitemap and links |
-| `search`, `search_jobs`, `search_job` | Run a web search and read past searches |
+- **extract**: fetch one page as Markdown or HTML, optionally rendered in a browser, sync or async.
+- **job**, **jobs**: read an async extraction result; list extraction jobs.
+- **statistics**: extraction counts, success rate and usage for a date range.
+- **batch**, **batch_status**, **cancel_batch**: extract a list of URLs as one job, read results, cancel.
+- **crawl**, **crawl_status**, **cancel_crawl**: crawl a site from a seed URL by depth and page limit, read results, cancel.
+- **map**, **map_jobs**, **map_job**: discover a site's URLs from its sitemap and links.
+- **search**, **search_jobs**, **search_job**: run a web search and read past searches.
 
 Parameters match the Geonode API. Object parameters such as `proxy`, `headers` and `wait_config` take JSON, for example `{"country": "US"}`. Crawl, batch and extract with `processing_mode` `async` return a job ID: read the result with the matching status tool. `map` and `search` return their results directly.
 
 ## Use
 
-- **Agent**: add the Geonode tools to an Agent app or Agent node and ask, for example: "Read https://example.com and summarize it" or "Find the pricing pages on example.com".
+- **Agent**: add the Geonode tools to an Agent app or Agent node and ask, for example: "Read the page at example.com and summarize it" or "Find the pricing pages on example.com".
 - **Workflow**: add a Geonode tool node, set its inputs from variables, and use its `json` output in the next node.
 
 ## Errors

@@ -1,13 +1,12 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: geonodecom
 name: geonode
 label:
   en_US: Geonode
 description:
-  en_US: Extract web pages as Markdown or HTML, crawl and map sites, run batch extractions and search the web from Dify agents and workflows.
+  en_US: Web scraping and crawling for Dify agents and workflows. Extract pages as Markdown or HTML, crawl and map sites, run batch extractions and search the web.
 icon: icon.svg
-icon_dark: icon-dark.svg
 tags:
   - search
   - utilities

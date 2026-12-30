@@ -4,9 +4,8 @@ identity:
   label:
     en_US: Geonode
   description:
-    en_US: Extract web pages, crawl and map sites, run batch extractions and search the web with the Geonode Scraper API.
+    en_US: Web scraping and crawling with the Geonode Scraper API. Extract pages as Markdown or HTML, crawl and map sites, run batch extractions and search the web.
   icon: icon.svg
-  icon_dark: icon-dark.svg
   tags:
   - search
   - utilities
