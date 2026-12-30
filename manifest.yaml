@@ -7,7 +7,6 @@ label:
 description:
   en_US: Web scraping and crawling for Dify agents and workflows. Extract pages as Markdown or HTML, crawl and map sites, run batch extractions and search the web.
 icon: icon.svg
-icon_dark: icon-dark.svg
 tags:
   - search
   - utilities
